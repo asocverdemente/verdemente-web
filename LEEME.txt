@@ -1,20 +1,16 @@
-ACTUALIZACION BOTONES WEB SABERES DEL TERRITORIO - 6 NOVIEMBRE 2026
+VERDEMENTE · ACTUALIZACIÓN DE MEMORIA HISTÓRICA
 
-ARCHIVOS PARA SUBIR A LA RAIZ DEL REPOSITORIO asocverdemente/verdemente-web:
-1) saberes-del-territorio.html
-2) registration-status.js
+Contenido: 32 páginas de hitos + memoria.html + memoria-detalle.css + 31 imágenes recuperadas.
 
-NO SUBIR LA CARPETA; SUBIR LOS DOS ARCHIVOS A LA RAIZ CONSERVANDO SUS NOMBRES.
-GitHub > Code > Add file > Upload files > arrastrar ambos > Commit changes.
+INSTRUCCIONES
+1. Descomprimir el ZIP.
+2. Copiar memoria.html, memoria-*.html y memoria-detalle.css a la raíz del repositorio verdemente-web, sustituyendo solo memoria.html.
+3. Copiar la carpeta assets/memoria/ a assets/memoria/ del repositorio (no sustituir la carpeta assets completa).
+4. Mantener styles.css, script.js y demás páginas y recursos existentes.
+5. Publicar mediante GitHub Pages.
 
-RESULTADO:
-- Talleres ya celebrados (campanas, alfareria y piedra seca): SOLO boton VER TALLER.
-- Talleres aun pendientes (memoria alimentaria, micologia, arquitectura y queso): boton INSCRIBIRSE.
-- Cuando un taller futuro ya haya pasado, desaparece automaticamente el boton de inscripcion en la pagina de los siete saberes (a partir del dia siguiente).
-- Aunque el cupo se complete, el boton seguira diciendo INSCRIBIRSE.
-- Si se completa el aforo, el sistema seguira anotando nuevas solicitudes en lista de espera; el texto del aviso explica esta circunstancia. No se modifica la gestion de plazas.
-- No se alteran los formularios, las URLs de las paginas, los contenidos de los talleres ni el diseno.
+La nueva memoria conserva todos los hitos originales y añade siete entradas documentadas. La presentación pública figura el 18/02/2018 en la memoria original. Se ha evitado calificar la participación de CULTOUR+ como socio financiado, según los documentos institucionales recuperados.
 
-Comprobar la web en:
-https://asocverdemente.github.io/verdemente-web/saberes-del-territorio.html
-Si ves la version antigua, prueba a recargar la pagina sin cache (Ctrl+F5).
+Fuentes: Memoria de actividades_Comp.docx, materiales de difusión de 2017, PIF VerdeMente 2019 y 2026, carteles y notas de prensa de actividades de 2019–2025 y fichas de la web. Las imágenes de actuaciones son fotogramas recortados de materiales históricos; los carteles son materiales originales. Las páginas que carecen de imágenes verificadas mantienen una presentación textual sin imágenes genéricas. Los enlaces históricos externos se conservan como referencias, sin garantía de que sigan activos.
+
+Archivo audiovisual: nueve enlaces directos de Facebook del I Festival, un enlace de YouTube del II Festival y un vídeo de difusión de Green Tones de 2022. No se incluyen los archivos de vídeo originales ni se garantiza su reproducción sin iniciar sesión.
