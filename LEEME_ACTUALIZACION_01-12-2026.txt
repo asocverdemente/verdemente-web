@@ -1,0 +1,28 @@
+VERDEMENTE · ACTUALIZACIÓN 1 DE DICIEMBRE DE 2026
+
+BASE: repositorio 976304498de43b7beef3da39bc3e43a44500e89e, ZIP facilitado por la asociación.
+
+SUBIDA A GITHUB
+1. Descomprimir el ZIP.
+2. En https://github.com/asocverdemente/verdemente-web, rama main, usar Add file > Upload files.
+3. Subir los 76 archivos de este ZIP directamente a la raiz del repositorio en una sola tanda. No subir el ZIP ni la carpeta contenedora.
+4. Confirmar con Commit changes. Las 31 imagenes historicas y el CSS de memoria ya estaban en el repositorio y no se modifican. El script opcional de Google Forms se encuentra en el ZIP anterior completo, dentro de _apps_script/. No borrar los archivos que no se incluyen aqui.
+5. Revisar la web publicada, especialmente Inicio, Apoyo Mutuo, Agenda, Saberes y Memoria histórica.
+
+CONTENIDO
+- Apoyo Mutuo: nueva sección y enlace de menú; seis fines de semana en 2027, calendario flexible, anfitriones y voluntarios.
+- Formulario web de propuesta: permite preparar un correo a asocverdemente@gmail.com, con opción de copiar el texto. No envía ni registra solicitudes automáticamente.
+- Queso: inscripciones cerradas; formulario antiguo desactivado; sin lista de espera.
+- Setas: tarjeta homogeneizada con las demás; sin avisos de encuentro, menú o aforo caducados. Se conserva la ficha de contenidos.
+- Talleres celebrados: cierre de enlaces y formularios antiguos, agenda y portada actualizadas. Las fichas y enlaces audiovisuales de Alfarería se mantienen.
+- Memoria histórica: 32 fichas y las 31 imágenes presentes en el ZIP original; contenido conservado, solo se añade el menú Apoyo Mutuo.
+
+OPCIONAL: ACTIVAR GOOGLE FORMS (no requiere contratar otro servicio)
+El formulario de Google todavía no está creado ni se ha probado la ejecución del script en la cuenta de Google. El formulario web por correo funciona sin conexión a un servidor de respuestas si el visitante envía el mensaje. Para registrar propuestas en una hoja automáticamente:
+1. Iniciar sesión en Google con asocverdemente@gmail.com y abrir https://script.google.com/ . Crear un proyecto NUEVO.
+2. Copiar el contenido de _apps_script/Crear_Formulario_Apoyo_Mutuo.gs en el archivo Código.gs. Guardar y ejecutar crearFormularioApoyoMutuo; autorizar los permisos de Forms, Sheets y Apps Script. No copiar en el script de inscripciones existente.
+3. En el registro de ejecución aparecen enlaces de edición, respuestas y hoja. Abrir la edición; comprobar publicación y acceso de encuestados (cualquier persona con el enlace, sin inicio de sesión). Abrir el enlace de respuesta en una ventana privada para verificarlo. No compartir la hoja de respuestas públicamente.
+4. Copiar únicamente la URL pública de respuesta (no la URL de edición) entre las comillas de apoyo-mutuo-config.js y subir este archivo actualizado. Se mostrará un botón al formulario de Google junto con la alternativa por correo.
+5. Revisar el texto de privacidad y el acceso de la hoja antes de difundir.
+
+NOTA: Los formularios antiguos de la web están cerrados, pero no se ha cambiado la implementación del Apps Script de Saberes ni los datos históricos de inscripción. Para bloquear incluso peticiones directas al endpoint antiguo debe hacerse en su implementación activa; no está incluida esa modificación de servidor.
