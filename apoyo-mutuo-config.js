@@ -1,2 +1,2 @@
-// Formulario publico de Apoyo Mutuo 2027.
-window.VERDEMENTE_APOYO_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScn7f6KxTR1f4S88ni5TFNK1US9mG-VLEXKKyqhrDFIgzOy8w/viewform';
+// Receptor de propuestas de Apoyo Mutuo 2027 (Google Apps Script).
+window.VERDEMENTE_APOYO_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx1a6ZJu3aKRdFVIbK7_Gm2ZaQUbRfGuJc_kjkdI_L8CjONl5xpJDTW5FsD-rf-igSK/exec';

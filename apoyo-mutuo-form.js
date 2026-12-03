@@ -1,11 +1,69 @@
-(function(){'use strict';
-var f=document.getElementById('apoyo-form');if(!f)return;
-var modality=document.getElementById('modalidad'), finca=document.getElementById('datos-finca'), status=document.getElementById('apoyo-status'), area=document.getElementById('correo-area'), preview=document.getElementById('correo-preview'), send=document.getElementById('enviar-correo');
-var url=window.VERDEMENTE_APOYO_FORM_URL||'';
-try{var u=new URL(url);if(u.protocol==='https:'&&(u.hostname==='forms.gle'||(u.hostname==='docs.google.com'&&u.pathname.indexOf('/forms/')===0))){document.getElementById('google-form-link').href=u.href;document.getElementById('google-form-area').hidden=false;}}catch(e){}
-function sync(){var host=modality.value==='Anfitrión/a'||modality.value==='Ambas modalidades';finca.hidden=!host;finca.disabled=!host;}
-modality.addEventListener('change',sync);sync();f.querySelector('button[type=submit]').disabled=false;
-f.addEventListener('input',function(){area.hidden=true;status.textContent='';});
-f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var data=new FormData(f);var labels=[['nombre','Nombre y apellidos'],['email','Correo electrónico'],['telefono','Teléfono'],['modalidad','Modalidad'],['fin_de_semana','Fin de semana propuesto'],['alternativas','Fechas alternativas'],['finca','Municipio y ubicación aproximada de la finca'],['trabajos','Trabajos propuestos'],['aportacion','Saberes, herramientas o habilidades'],['observaciones','Observaciones'],['consentimiento','Consentimiento para organizar los encuentros y contactar conmigo']];var lines=['Hola, VerdeMente:','Quiero participar en Apoyo Mutuo 2027.',''];labels.forEach(function(x){var v=data.get(x[0]);if(v&&String(v).trim())lines.push(x[1]+': '+String(v).trim());});var body=lines.join('\n');preview.value=body;send.href='mailto:asocverdemente@gmail.com?subject='+encodeURIComponent('Apoyo Mutuo 2027 · Propuesta de participación')+'&body='+encodeURIComponent(body);area.hidden=false;status.textContent='Propuesta preparada. Aún no se ha enviado.';document.getElementById('copiar-status').textContent='';area.scrollIntoView({block:'nearest'});});
-document.getElementById('copiar-correo').addEventListener('click',async function(){var out=document.getElementById('copiar-status');try{await navigator.clipboard.writeText(preview.value);out.textContent='Texto copiado. Pégalo en un correo y envíalo a VerdeMente.';}catch(e){preview.focus();preview.select();out.textContent='Selecciona y copia el texto manualmente.';}});
+(function () {
+  'use strict';
+  var form = document.getElementById('apoyo-form');
+  if (!form) return;
+  var modality = document.getElementById('modalidad');
+  var finca = document.getElementById('datos-finca');
+  var status = document.getElementById('apoyo-status');
+  var button = form.querySelector('button[type="submit"]');
+  var token = form.elements.request_token;
+  var timer = null, pending = false, fingerprint = '';
+  var endpoint = window.VERDEMENTE_APOYO_ENDPOINT || '';
+  function sync() {
+    var host = modality.value === 'Anfitrión/a' || modality.value === 'Ambas modalidades';
+    finca.hidden = !host;
+    finca.disabled = !host;
+  }
+  modality.addEventListener('change', sync);
+  sync();
+  function msg(text) { status.textContent = text; }
+  function makeToken() {
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return 'am_' + Array.from(bytes, function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+  }
+  function finish() {
+    if (timer !== null) clearTimeout(timer);
+    timer = null; pending = false; button.disabled = false;
+  }
+  try {
+    var url = new URL(endpoint);
+    if (url.protocol !== 'https:' || url.hostname !== 'script.google.com' || !/^\/macros\/s\/[\w-]+\/exec$/.test(url.pathname)) throw new Error('URL');
+    form.action = url.href;
+  } catch (e) {
+    msg('El envío automático aún no está disponible. Puedes contactar con asocverdemente@gmail.com.');
+    return;
+  }
+  button.disabled = false;
+  window.addEventListener('message', function (ev) {
+    var originOK = ev.origin === 'https://script.google.com' || /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.googleusercontent\.com$/i.test(ev.origin);
+    var d = ev.data;
+    if (!originOK || !d || d.type !== 'VERDEMENTE_APOYO_RESULT' || !token.value || d.requestToken !== token.value) return;
+    finish();
+    if (!d.ok) {
+      msg(d.message || 'No se ha podido confirmar el registro. Inténtalo de nuevo o contacta con VerdeMente.');
+      return;
+    }
+    msg(d.duplicate ? 'Tu propuesta ya estaba registrada. ¡Muchas gracias!' : '¡Propuesta recibida! Contactaremos contigo para concretar los encuentros. Gracias por participar.');
+    // Do not discard data the visitor may have edited during transmission.
+    if (snapshot() === fingerprint) { form.reset(); sync(); }
+    token.value = ''; fingerprint = '';
+  });
+  function snapshot() {
+    var data = new FormData(form); data.delete('request_token');
+    return JSON.stringify(Array.from(data.entries()));
+  }
+  form.addEventListener('submit', function (e) {
+    if (pending) { e.preventDefault(); return; }
+    if (!form.reportValidity()) { e.preventDefault(); return; }
+    var current = snapshot();
+    if (!token.value || current !== fingerprint) token.value = makeToken();
+    fingerprint = current;
+    pending = true; button.disabled = true;
+    msg('Enviando propuesta…');
+    timer = setTimeout(function () {
+      finish();
+      msg('No hemos recibido confirmación. Puedes volver a pulsar Enviar propuesta sin cambiar los datos; evitaremos duplicados en los reintentos inmediatos.');
+    }, 35000);
+  });
 })();
